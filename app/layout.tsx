@@ -1,22 +1,28 @@
-import './globals.css'
-import { Inter } from 'next/font/google'
-import GlassCard from '@/components/ui/glass-card'
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import "./globals.css";
+import { cn } from "@/lib/utils";
+import { Providers } from "@/components/providers";
 
-const inter = Inter({ subsets: ["latin"] })
+const inter = Inter({ subsets: ["latin"] });
 
-export const metadata = {
-  title: "Doish - AI Does Your To-Do List",
-  description: "Multi-agent AI that completes your tasks automatically",
-}
+export const metadata: Metadata = {
+  title: "Doish - AI Productivity",
+  description: "The autonomous to-do list that works for you.",
+};
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html lang="en">
-      <body className={inter.className}>
-        <main className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50">
+      <body className={cn(inter.className, "antialiased")}>
+        <Providers>
           {children}
-        </main>
+        </Providers>
       </body>
     </html>
-  )
+  );
 }
